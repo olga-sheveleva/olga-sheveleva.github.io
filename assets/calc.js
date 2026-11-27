@@ -1,14 +1,16 @@
 /* Калькулятор образа (27.11.2026). Итог считается сразу; «Записаться с этим набором» открывает бота
-   записи @olgasshell_bot с уже отмеченными услугами: start=set_<маска>, биты — порядок услуг в боте
-   (obraz 1, svadba 2, repet 4, guests 8, mkup 16, hair 32, group 64). */
+   записи @olgasshell_bot с уже отмеченными услугами: start=set_<число> (zapis.pack в боте, 28.11.2026):
+   биты 0–8 — услуги в порядке бота (obraz 1, svadba 2, repet 4, guests 8, mkup 16, hair 32, group 64,
+   sopr 256), 9–12 — число гостей, 13–16 — часы сопровождения, 17–18 — полный образ: 1 студия, 2 выезд. */
 (function(){
   var root = document.getElementById('calc');
   if (!root) return;
   var BOT = 'https://t.me/olgasshell_bot?start=';
-  var BIT = {obraz: 1, svadba: 2, repet: 4, guests: 8, mkup: 16, hair: 32, group: 64};
-  var MAX = {guests: 15, look: 5, group: 5};
-  var MIN = {guests: 0, look: 1, group: 0};
-  var cnt = {guests: 0, look: 1, group: 0};
+  var BIT = {obraz: 1, svadba: 2, repet: 4, guests: 8, mkup: 16, hair: 32, group: 64, sopr: 256};
+  var MAX = {guests: 15, look: 5, group: 5, sopr: 12};
+  var MIN = {guests: 0, look: 1, group: 0, sopr: 0};
+  var cnt = {guests: 0, look: 1, group: 0, sopr: 0};
+  var SOPR_MIN = 3, SOPR_RUB = 1000;      // сопровождение — от 3 часов, 1 000 ₽ в час (решение Сергея 27.11.2026)
   var pane = 'wed';
   var PREPAY = 3000;
   function $(s){ return root.querySelector(s); }
@@ -22,6 +24,7 @@
       if (on('bride')) L.push(['Свадебный образ невесты', 15000]);
       if (on('rep')) L.push(['Репетиция образа', 10000]);
       if (cnt.guests) L.push(['Гости, ' + people(cnt.guests), [5000*cnt.guests, 10000*cnt.guests]]);
+      if (cnt.sopr) L.push(['Сопровождение, ' + cnt.sopr + ' ч', SOPR_RUB*cnt.sopr]);
       if (on('earlyW')) L.push(['Ранние сборы', 2000]);
     } else if (pane === 'ev') {
       L.push(['Полный образ' + (cnt.look > 1 ? ', ' + people(cnt.look) : ''), 10000*cnt.look]);
@@ -40,9 +43,10 @@
     if (pane === 'wed') {
       if (on('bride')) m |= BIT.svadba;
       if (on('rep')) m |= BIT.repet;
-      if (cnt.guests) m |= BIT.guests;
+      if (cnt.guests) m |= BIT.guests | (cnt.guests << 9);
+      if (cnt.sopr) m |= BIT.sopr | (cnt.sopr << 13);
     } else if (pane === 'ev') {
-      m |= BIT.obraz;
+      m |= BIT.obraz | ((on('trip') ? 2 : 1) << 17);
     } else {
       if (on('mk')) m |= BIT.mkup;
       if (on('hr')) m |= BIT.hair;
@@ -89,7 +93,7 @@
     go.href = BOT + (m ? 'set_' + m : 'olga');
     root.querySelectorAll('.kc-step').forEach(function(s){
       var k = s.querySelector('output').dataset.out;
-      s.querySelector('output').textContent = cnt[k];
+      s.querySelector('output').textContent = k === 'sopr' ? (cnt[k] ? cnt[k] + ' ч' : '0') : cnt[k];
       s.querySelector('[data-dec]').disabled = cnt[k] <= MIN[k];
       s.querySelector('[data-inc]').disabled = cnt[k] >= MAX[k];
     });
@@ -108,7 +112,9 @@
   root.querySelectorAll('[data-inc],[data-dec]').forEach(function(b){
     b.addEventListener('click', function(){
       var k = b.dataset.inc || b.dataset.dec;
-      cnt[k] = Math.max(MIN[k], Math.min(MAX[k], cnt[k] + (b.dataset.inc ? 1 : -1)));
+      var v = cnt[k] + (b.dataset.inc ? 1 : -1);
+      if (k === 'sopr') v = b.dataset.inc ? Math.max(v, SOPR_MIN) : (v < SOPR_MIN ? 0 : v);   // 0 → 3 → 4 … и обратно 3 → 0
+      cnt[k] = Math.max(MIN[k], Math.min(MAX[k], v));
       render();
     });
   });
