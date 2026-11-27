@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/img/olga-portret.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=9m-pay4">
+<link rel="stylesheet" href="assets/style.css?v=9m-calc1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","@id":"https://olga-sshell.ru/#olga","name":"Ольга Шевелева — стилист-визажист","description":"Свадебные и съёмочные образы, обучение макияжу для себя. Ольга Шевелева, стилист-визажист, Москва, с 2016 года.","url":"https://olga-sshell.ru/","image":"https://olga-sshell.ru/assets/img/og-2026-11.jpg","logo":"https://olga-sshell.ru/apple-touch-icon.png","telephone":"+7 916 884-65-47","email":"oksheveleva@gmail.com","foundingDate":"2016","priceRange":"5 000 – 15 000 ₽","currenciesAccepted":"RUB","address":{"@type":"PostalAddress","streetAddress":"ул. Тверская, д. 20, стр. 1, 2-й этаж, кабинет 214","addressLocality":"Москва","addressCountry":"RU"},"areaServed":{"@type":"City","name":"Москва"},"founder":{"@type":"Person","name":"Ольга Шевелева","jobTitle":"стилист-визажист","image":"https://olga-sshell.ru/assets/img/olga-portret.webp"},"sameAs":["https://www.instagram.com/olga_sshell","https://t.me/olga_sshell","https://t.me/olga_sshelll","https://max.ru/se14525840_biz"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Услуги и цены","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Полный образ: макияж и причёска для мероприятия"},"priceCurrency":"RUB","price":10000},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Свадебный образ, выезд по Москве включён"},"priceCurrency":"RUB","price":15000},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Репетиция свадебного образа в студии"},"priceCurrency":"RUB","price":10000},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Подготовка гостей на свадьбу: макияж, укладка или полный образ"},"priceCurrency":"RUB","priceSpecification":{"@type":"PriceSpecification","minPrice":5000,"maxPrice":10000,"priceCurrency":"RUB"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Обучение по макияжу «Сам себе визажист»"},"priceCurrency":"RUB","price":15000},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Обучение по волосам"},"priceCurrency":"RUB","price":15000},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Обучение в группе до 5 человек"},"priceCurrency":"RUB","price":10000,"description":"10 000 ₽ с человека"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Выезд на локацию в пределах Москвы"},"priceCurrency":"RUB","price":3000},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ранние сборы, начало до 9:00 (доплата)"},"priceCurrency":"RUB","price":2000}]}}</script>
 </head>
 <body>
@@ -120,6 +120,7 @@
         <div class="c-foot"><span class="price">10 000 ₽</span><a href="https://t.me/olgasshell_bot?start=olga" target="_blank" rel="noopener">Записаться <b class="arr">→</b></a></div>
       </article>
     </div>
+    <p class="tg-vpn">Telegram не открывается? Включите VPN или <a href="https://max.ru/se14525840_bot" target="_blank" rel="noopener">запишитесь в MAX</a></p>
 
     <div class="prices" id="prices">
       <h3 class="h3">Все услуги и цены</h3>
@@ -144,6 +145,79 @@
           <div class="pay-btn"><script type="text/javascript" src="https://auth.robokassa.ru/Merchant/PaymentForm/FormSS.js?EncodedInvoiceId=nsIQkPfY_EO3jmEOxQ7ubg"></script></div>
           <p class="pay-ok">Оплачивая бронирование, вы принимаете условия <a href="oferta.html">публичной оферты</a>.</p>
         </div>
+      </div>
+    </div>
+
+    <div class="kc-wrap" id="calc">
+      <p class="eyebrow"><i></i>Калькулятор</p>
+      <h2 class="h2">Соберите <em>свой образ</em></h2>
+      <p class="kc-lead">Отметьте, что нужно, — итог посчитается сразу. С этим набором можно записаться, а точную сумму я подтвержу при записи.</p>
+      <div class="kc">
+        <div id="kcOpts">
+          <div class="kc-tabs" role="tablist">
+            <button class="kc-tab" type="button" role="tab" aria-selected="true" data-pane="wed">Свадьба</button>
+            <button class="kc-tab" type="button" role="tab" aria-selected="false" data-pane="ev">Съёмка или событие</button>
+            <button class="kc-tab" type="button" role="tab" aria-selected="false" data-pane="edu">Обучение</button>
+          </div>
+
+          <div class="kc-pane" id="kc-wed">
+            <label class="kc-opt on" data-kind="check"><input type="checkbox" data-k="bride" checked><span class="kc-box"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.2 3L11 1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span><span class="kc-name">Свадебный образ невесты</span><span class="kc-desc">Макияж и причёска, 3 часа. Выезд по Москве включён. Сборы начинаем за 3 часа до времени, к которому нужно быть готовой.</span></span>
+              <span class="kc-price">15 000 ₽</span></label>
+            <label class="kc-opt" data-kind="check"><input type="checkbox" data-k="rep"><span class="kc-box"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.2 3L11 1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span><span class="kc-name">Репетиция свадебного образа</span><span class="kc-desc">2,5 часа в студии на Тверской: примерим несколько причёсок и макияжей.</span></span>
+              <span class="kc-price">10 000 ₽</span></label>
+            <div class="kc-count">
+              <span><span class="kc-name">Гости и близкие невесты</span><span class="kc-desc">Макияж, укладка или полный образ — 5 000–10 000 ₽ с человека, 1–2 часа.</span></span>
+              <span class="kc-step"><button type="button" data-dec="guests" aria-label="Меньше">−</button><output data-out="guests">0</output><button type="button" data-inc="guests" aria-label="Больше">+</button></span>
+            </div>
+            <label class="kc-opt" data-kind="check"><input type="checkbox" data-k="earlyW"><span class="kc-box"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.2 3L11 1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span><span class="kc-name">Ранние сборы</span><span class="kc-desc">Если начинаем до 9:00.</span></span>
+              <span class="kc-price">+2 000 ₽</span></label>
+          </div>
+
+          <div class="kc-pane" id="kc-ev" hidden>
+            <div class="kc-count">
+              <span><span class="kc-name">Полный образ</span><span class="kc-desc">Макияж и причёска под идею съёмки или мероприятия, 2 часа — 10 000 ₽ на человека.</span></span>
+              <span class="kc-step"><button type="button" data-dec="look" aria-label="Меньше">−</button><output data-out="look">1</output><button type="button" data-inc="look" aria-label="Больше">+</button></span>
+            </div>
+            <p class="kc-sub">Где собираемся</p>
+            <label class="kc-opt on" data-kind="radio"><input type="radio" name="kc-place" data-k="studio" checked><span class="kc-box"><svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="#fff"/></svg></span>
+              <span><span class="kc-name">В студии на Тверской</span></span>
+              <span class="kc-price">0 ₽</span></label>
+            <label class="kc-opt" data-kind="radio"><input type="radio" name="kc-place" data-k="trip"><span class="kc-box"><svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="#fff"/></svg></span>
+              <span><span class="kc-name">Выезд на локацию в пределах Москвы</span><span class="kc-desc">Подмосковье и другие города — по договорённости.</span></span>
+              <span class="kc-price">+3 000 ₽</span></label>
+            <label class="kc-opt" data-kind="check"><input type="checkbox" data-k="earlyE"><span class="kc-box"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.2 3L11 1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span><span class="kc-name">Ранние сборы</span><span class="kc-desc">Если начинаем до 9:00.</span></span>
+              <span class="kc-price">+2 000 ₽</span></label>
+          </div>
+
+          <div class="kc-pane" id="kc-edu" hidden>
+            <p class="kc-sub">Лично со мной</p>
+            <label class="kc-opt on" data-kind="check"><input type="checkbox" data-k="mk" checked><span class="kc-box"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.2 3L11 1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span><span class="kc-name">«Сам себе визажист»</span><span class="kc-desc">Обучение по макияжу, 4 часа. Можно двумя занятиями по 2 часа.</span></span>
+              <span class="kc-price">15 000 ₽</span></label>
+            <label class="kc-opt" data-kind="check"><input type="checkbox" data-k="hr"><span class="kc-box"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 5l3.2 3L11 1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span><span class="kc-name">Обучение по волосам</span><span class="kc-desc">4 часа. Можно двумя занятиями по 2 часа.</span></span>
+              <span class="kc-price">15 000 ₽</span></label>
+            <p class="kc-sub">Или с подругами</p>
+            <div class="kc-count">
+              <span><span class="kc-name">Обучение в группе до 5 человек</span><span class="kc-desc">10 000 ₽ с человека.</span></span>
+              <span class="kc-step"><button type="button" data-dec="group" aria-label="Меньше">−</button><output data-out="group">0</output><button type="button" data-inc="group" aria-label="Больше">+</button></span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="kc-sum" id="kcSum">
+          <h3>Ваш набор</h3>
+          <ul class="kc-lines" id="kcLines"></ul>
+          <div class="kc-total"><span>Итого</span><b id="kcTotal">0 ₽</b></div>
+          <div class="kc-pre" id="kcPre"></div>
+          <a class="btn fill" href="https://t.me/olgasshell_bot?start=olga" id="kcGo" target="_blank" rel="noopener"><span class="fill-layer"></span><span class="lbl">Записаться с этим набором <b class="arr">→</b></span></a>
+          <p class="tg-vpn">Telegram не открывается? Включите VPN или <a href="https://max.ru/se14525840_bot" target="_blank" rel="noopener">запишитесь в MAX</a></p>
+          <p class="kc-hint">Бронирование даты — 3 000 ₽, оно входит в стоимость. Условия отмены, переноса и возврата — в <a href="oferta.html">публичной оферте</a>.</p>
+        </aside>
       </div>
     </div>
   </div>
@@ -348,6 +422,7 @@
         <a class="btn ghost fill" href="https://t.me/olga_sshell" target="_blank" rel="noopener"><span class="fill-layer"></span><span class="lbl">Написать Ольге</span></a>
         <a class="btn ghost fill" href="https://max.ru/se14525840_bot" target="_blank" rel="noopener"><span class="fill-layer"></span><span class="lbl">Записаться в MAX</span></a>
       </div>
+      <p class="tg-vpn">Telegram не открывается? Включите VPN или <a href="https://max.ru/se14525840_bot" target="_blank" rel="noopener">запишитесь в MAX</a></p>
     </div>
   </div>
 </section>
@@ -393,5 +468,7 @@
 
 <script src="assets/main.js?v=9m"></script>
 <script src="assets/stat.js?v=1" defer></script>
+<script src="assets/calc.js?v=1" defer></script>
+<div class="kc-bar off" id="kcBar"><span>Итого <b id="kcBarTotal">0 ₽</b></span><a href="#kcSum">Посмотреть набор</a></div>
 </body>
 </html>
